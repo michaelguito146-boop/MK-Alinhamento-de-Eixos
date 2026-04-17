@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MK Alinhamentos - Alinhamento de Eixos Industriais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            background-attachment: fixed;
+            padding: 1.5rem;
+        }
+
+        .app-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(12, 20, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b1825, #021a2c, #001e2c);
+            padding: 1.2rem 2rem;
+            border-bottom: 2px solid #00e0ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(120deg, #c0fffc, #00e0ff, #2affb6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area p {
+            color: #9bc6df;
+            font-size: 0.8rem;
+        }
+
+        .badge-status {
+            background: #0a2a2f;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            color: #2affb6;
+            font-weight: bold;
+            border: 1px solid #1fcdff;
+            font-size: 0.85rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        .card {
+            background: rgba(8, 18, 28, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            padding: 1.4rem;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #2effcc;
+            box-shadow: 0 12px 28px rgba(0, 180, 200, 0.2);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #b3f0ff;
+            border-left: 4px solid #0ff;
+            padding-left: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .medicoes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .med-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #07121e80;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            border-bottom: 1px solid #1f5468;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .med-label {
+            font-weight: 600;
+            color: #b9e2ff;
+        }
+
+        input {
+            background: #02121f;
+            border: 1px solid #2b7f9a;
+            color: #eef4ff;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            width: 140px;
+            font-weight: 500;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0ff;
+            box-shadow: 0 0 6px #0ff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(95deg, #0e2a38, #04232f);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            color: #ccf4ff;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            border: 1px solid #22cdff50;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(115deg, #006b7f, #0096b3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00acc9;
+            transform: scale(1.02);
+        }
+
+        .result-box {
+            background: #02101b;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid #0ff;
+        }
+
+        .result-text {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #bdf2ff;
+            margin-bottom: 6px;
+        }
+
+        .highlight {
+            color: #9effcf;
+            font-weight: bold;
+        }
+
+        .tolerance-badge {
+            background: #0e3a3f;
+            border-radius: 16px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .status-badge {
+            background: #0a2f2a;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: #030c14cc;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: #628ca3;
+            border-top: 1px solid #1c4f60;
+        }
+
+        @media (max-width: 860px) {
+            .dashboard { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="logo-area">
+            <h1>🔧 MK ALINHAMENTOS</h1>
+            <p>Precisão em alinhamento de eixos · Tolerância Pé Desnivelado ≤ 0,05 mm</p>
+        </div>
+        <div class="badge-status">⚙️ RPM Dinâmico | ISO Adaptada</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- CARD CONFIGURAÇÕES GLOBAIS -->
+        <div class="card">
+            <div class="card-title">⚙️ PARÂMETROS GLOBAIS</div>
+            <div class="medicoes-grid">
+                <div class="med-item"><span class="med-label">🔄 RPM (Rotação)</span><input type="number" id="rpmGlobal" value="1500" step="100"></div>
+                <div class="med-item"><span class="med-label">📏 Diâmetro do Acoplamento (d) mm</span><input type="number" id="diamAcoplamento" value="350" step="10"></div>
+                <div class="med-item"><span class="med-label">📐 Distância Pé Dianteiro (m) mm</span><input type="number" id="distPéDianteiro" value="280" step="10"></div>
+                <div class="med-item"><span class="med-label">📐 Distância Pé Traseiro (n) mm</span><input type="number" id="distPéTraseiro" value="350" step="10"></div>
+                <div class="med-item"><span class="med-label">💰 Custo Energia (R$/kWh)</span><input type="number" id="custoEnergia" value="0.65" step="0.01"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="atualizarGlobalBtn">🔄 Atualizar Tolerâncias</button>
+            </div>
+            <div id="toleranciasDisplay" class="result-box">
+                <div class="result-text"><span class="highlight">✅ Tolerância Radial (paralelo):</span> <span id="tolRadialSpan">---</span> mm</div>
+                <div class="result-text"><span class="highlight">✅ Tolerância Angular (axial):</span> <span id="tolAngularSpan">---</span> mm/100mm</div>
+                <div class="tolerance-badge">Base: Norma DIN/ISO adaptada por RPM</div>
+            </div>
+        </div>
+
+        <!-- CARD RADIAL -->
+        <div class="card">
+            <div class="card-title">📐 ALINHAMENTO RADIAL (Paralelo)</div>
+            <div class="medicoes-grid">
+                <div class="med-item"><span class="med-label">Vertical Superior (0°)</span><input type="number" id="radVsup" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Horizontal Direita (90°)</span><input type="number" id="radHdir" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Vertical Inferior (180°)</span><input type="number" id="radVinf" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Horizontal Esquerda (270°)</span><input type="number" id="radHesq" value="0" step="0.01"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="calcRadialBtn">📏 Calcular Radial</button>
+                <button class="btn" id="resetRadialBtn">⟳ Zerar</button>
+            </div>
+            <div id="radialResult" class="result-box">
+                <div class="result-text"><span class="highlight">➤ Desvio Vertical (centro):</span> -- mm</div>
+                <div class="result-text"><span class="highlight">➤ Desvio Horizontal (centro):</span> -- mm</div>
+                <div class="result-text"><span class="highlight">🔧 Correção Vertical (pés):</span> --</div>
+                <div class="result-text"><span class="highlight">🔧 Correção Horizontal:</span> --</div>
+                <div class="status-badge" id="radialStatusBadge">⚙️ Aguardando</div>
+            </div>
+        </div>
+
+        <!-- CARD AXIAL -->
+        <div class="card">
+            <div class="card-title">🔄 ALINHAMENTO AXIAL (Angular)</div>
+            <div class="medicoes-grid">
+                <div class="med-item"><span class="med-label">Vertical Sup. (0°) [mm]</span><input type="number" id="axVsup" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Horizontal Dir. (90°) [mm]</span><input type="number" id="axHdir" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Vertical Inf. (180°) [mm]</span><input type="number" id="axVinf" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Horizontal Esq. (270°) [mm]</span><input type="number" id="axHesq" value="0" step="0.01"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="calcAxialBtn">📐 Calcular Axial</button>
+                <button class="btn" id="resetAxialBtn">⟳ Zerar</button>
+            </div>
+            <div id="axialResult" class="result-box">
+                <div class="result-text"><span class="highlight">📌 Erro Angular (mm/100):</span> --</div>
+                <div class="result-text"><span class="highlight">📐 Erro Vertical/Horizontal:</span> -- / --</div>
+                <div class="result-text"><span class="highlight">➕ Calços (Dianteiro / Traseiro):</span> --</div>
+                <div class="result-text"><span class="highlight">↔️ Deslocamento Lateral:</span> --</div>
+                <div class="status-badge" id="axialStatusBadge">--</div>
+            </div>
+        </div>
+
+        <!-- CARD PÉ DESNIVELADO + ECONOMIA (com tolerância 0,05 mm) -->
+        <div class="card">
+            <div class="card-title">📌 PÉ DESNIVELADO (Softfoot)</div>
+            <div class="medicoes-grid">
+                <div class="med-item"><span class="med-label">Pé Dianteiro (encontrado) mm</span><input type="number" id="peDianteiroEnc" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Pé Traseiro (encontrado) mm</span><input type="number" id="peTraseiroEnc" value="0" step="0.01"></div>
+                <div class="med-item"><span class="med-label">Corrente Antes (A)</span><input type="number" id="correnteAntes" value="0" step="0.1"></div>
+                <div class="med-item"><span class="med-label">Corrente Depois (A)</span><input type="number" id="correnteDepois" value="0" step="0.1"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn" id="atualizarPeBtn">✔️ Verificar Pé</button>
+                <button class="btn btn-primary" id="calcEconomiaBtn">💰 Calcular Economia</button>
+            </div>
+            <div id="peResultado" class="result-box">
+                <div class="result-text">🔍 <strong id="statusPeText">Não verificado</strong> <span id="peToleranciaMsg" style="color:#88ffcc;">(tolerância ≤ 0,05 mm)</span></div>
+                <div class="result-text">📌 Dianteiro: <span id="peDiantVal">0</span> mm | Traseiro: <span id="peTrasVal">0</span> mm</div>
+                <div class="result-text">💰 Economia anual: R$ <span id="economiaValor">0.00</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATÓRIO SINTÉTICO -->
+    <div style="padding: 0 2rem 1.8rem 2rem;">
+        <div class="card" style="background: #02121faa;">
+            <div class="card-title">📋 RELATÓRIO TÉCNICO MK ALINHAMENTOS</div>
+            <div id="relatorioDinamico" class="result-text" style="font-size:0.85rem;"></div>
+        </div>
+    </div>
+    <footer>MK Alinhamentos · Dados unificados: diâmetro do acoplamento e distâncias dos pés usados no Radial e Axial · Tolerância pé desnivelado ≤ 0,05 mm</footer>
+</div>
+
+<script>
+    // ========== FUNÇÕES DE TOLERÂNCIA (RPM) ==========
+    function getToleranciaRadial(rpm) {
+        if (rpm <= 0) return 0.10;
+        if (rpm <= 1500) return 0.07;
+        if (rpm <= 3000) return 0.05;
+        if (rpm <= 6000) return 0.04;
+        return 0.03;
+    }
+    function getToleranciaAngular(rpm) {
+        if (rpm <= 0) return 0.12;
+        if (rpm <= 1500) return 0.10;
+        if (rpm <= 3000) return 0.08;
+        if (rpm <= 6000) return 0.06;
+        return 0.05;
+    }
+
+    // Tolerância fixa para pé desnivelado = 0,05 mm
+    const TOL_PE_DESNIVEL = 0.05;
+
+    // Elementos globais
+    const rpmInput = document.getElementById('rpmGlobal');
+    const diametroInput = document.getElementById('diamAcoplamento');
+    const mInput = document.getElementById('distPéDianteiro');
+    const nInput = document.getElementById('distPéTraseiro');
+    
+    function atualizarToleranciasUI() {
+        let rpm = parseFloat(rpmInput.value) || 0;
+        let tolRad = getToleranciaRadial(rpm);
+        let tolAng = getToleranciaAngular(rpm);
+        document.getElementById('tolRadialSpan').innerText = tolRad.toFixed(3);
+        document.getElementById('tolAngularSpan').innerText = tolAng.toFixed(3);
+        return { tolRad, tolAng };
+    }
+
+    // ========== RADIAL com correção nos pés ==========
+    function calcularRadial() {
+        const vsup = parseFloat(document.getElementById('radVsup').value) || 0;
+        const vinf = parseFloat(document.getElementById('radVinf').value) || 0;
+        const hdir = parseFloat(document.getElementById('radHdir').value) || 0;
+        const hesq = parseFloat(document.getElementById('radHesq').value) || 0;
+        
+        const desvioVertCentro = (vsup + vinf) / 2;
+        const desvioHorizCentro = (hesq - hdir) / 2;
+        
+        const m = parseFloat(mInput.value) || 0;
+        const n = parseFloat(nInput.value) || 0;
+        const diametro = parseFloat(diametroInput.value) || 350;
+        if (diametro === 0) {
+            document.getElementById('radialResult').innerHTML = `<div class="result-text">⚠️ Diâmetro do acoplamento não pode ser zero.</div>`;
+            return;
+        }
+        
+        // Cálculo do desvio angular a partir das leituras radiais
+        const anguloVerticalRadial = (vsup - vinf) / diametro;
+        const correcaoPéDianteiroVert = anguloVerticalRadial * m;
+        const correcaoPéTraseiroVert = anguloVerticalRadial * (m + n);
+        
+        const calcoDianteiroVert = (-desvioVertCentro) + correcaoPéDianteiroVert;
+        const calcoTraseiroVert = (-desvioVertCentro) + correcaoPéTraseiroVert;
+        
+        const anguloHorizontalRadial = (hdir - hesq) / diametro;
+        const deslocDianteiroHoriz = (-desvioHorizCentro) + (anguloHorizontalRadial * m);
+        const deslocTraseiroHoriz = (-desvioHorizCentro) + (anguloHorizontalRadial * (m + n));
+        
+        const acaoVertical = `Dianteiro = ${calcoDianteiroVert.toFixed(3)} mm | Traseiro = ${calcoTraseiroVert.toFixed(3)} mm`;
+        const acaoHorizontal = `Dianteiro ${deslocDianteiroHoriz.toFixed(3)} mm, Traseiro ${deslocTraseiroHoriz.toFixed(3)} mm ` + (deslocDianteiroHoriz >=0 ? "→ DIREITA" : "← ESQUERDA");
+        
+        const rpm = parseFloat(rpmInput.value) || 0;
+        const tolerRad = getToleranciaRadial(rpm);
+        const dentroTolerancia = (Math.abs(desvioVertCentro) <= tolerRad && Math.abs(desvioHorizCentro) <= tolerRad && Math.abs(anguloVerticalRadial*diametro/2) <= tolerRad);
+        const statusMsg = dentroTolerancia ? `✅ Radial OK (limite ${tolerRad.toFixed(3)} mm)` : `⚠️ Fora da tolerância radial (limite ${tolerRad.toFixed(3)} mm)`;
+        
+        document.getElementById('radialResult').innerHTML = `
+            <div class="result-text"><span class="highlight">➤ Desvio Vertical (centro):</span> ${desvioVertCentro.toFixed(3)} mm</div>
+            <div class="result-text"><span class="highlight">➤ Desvio Horizontal (centro):</span> ${desvioHorizCentro.toFixed(3)} mm</div>
+            <div class="result-text"><span class="highlight">🔧 Correção Vertical (pés):</span> ${acaoVertical}</div>
+            <div class="result-text"><span class="highlight">🔧 Correção Horizontal:</span> ${acaoHorizontal}</div>
+            <div class="status-badge">${statusMsg}</div>
+        `;
+        atualizarRelatorioGeral();
+    }
+
+    // ========== AXIAL ==========
+    function calcularAxial() {
+        const axVsup = parseFloat(document.getElementById('axVsup').value) || 0;
+        const axVinf = parseFloat(document.getElementById('axVinf').value) || 0;
+        const axHdir = parseFloat(document.getElementById('axHdir').value) || 0;
+        const axHesq = parseFloat(document.getElementById('axHesq').value) || 0;
+        
+        const erroAngVert = (axVsup - axVinf) / 2;
+        const erroAngHoriz = (axHdir - axHesq) / 2;
+        const erroAngularTotal = Math.sqrt(erroAngVert**2 + erroAngHoriz**2).toFixed(4);
+        
+        const diametro = parseFloat(diametroInput.value) || 350;
+        const m = parseFloat(mInput.value) || 0;
+        const n = parseFloat(nInput.value) || 0;
+        
+        if(diametro === 0) {
+            document.getElementById('axialResult').innerHTML = `<div class="result-text">⚠️ Diâmetro do acoplamento zero.</div>`;
+            return;
+        }
+        
+        const calcoDianteiroVert = (2 * erroAngVert * m) / diametro;
+        const calcoTraseiroVert = (2 * erroAngVert * (m + n)) / diametro;
+        const deslocDianteiroHoriz = (2 * erroAngHoriz * m) / diametro;
+        const deslocTraseiroHoriz = (2 * erroAngHoriz * (m + n)) / diametro;
+        
+        let calcoTexto = `Dianteiro: ${calcoDianteiroVert.toFixed(3)} mm | Traseiro: ${calcoTraseiroVert.toFixed(3)} mm`;
+        let deslocTexto = `Dianteiro ${deslocDianteiroHoriz.toFixed(3)} mm, Traseiro ${deslocTraseiroHoriz.toFixed(3)} mm ` + (deslocDianteiroHoriz >= 0 ? "DIREITA" : "ESQUERDA");
+        
+        const rpm = parseFloat(rpmInput.value) || 0;
+        const tolerAng = getToleranciaAngular(rpm);
+        const dentroTolerancia = Math.abs(erroAngularTotal) <= tolerAng;
+        const statusAxial = dentroTolerancia ? `✅ Angular dentro (${tolerAng.toFixed(3)} mm/100)` : `❌ Angular excede (limite ${tolerAng.toFixed(3)} mm/100)`;
+        
+        document.getElementById('axialResult').innerHTML = `
+            <div class="result-text"><span class="highlight">📌 Erro Angular (resultante):</span> ${erroAngularTotal} mm/100</div>
+            <div class="result-text"><span class="highlight">📐 Erro Vertical/Horizontal:</span> ${erroAngVert.toFixed(4)} / ${erroAngHoriz.toFixed(4)} mm/100</div>
+            <div class="result-text"><span class="highlight">➕ Calços (Dianteiro / Traseiro):</span> ${calcoTexto}</div>
+            <div class="result-text"><span class="highlight">↔️ Deslocamento Lateral:</span> ${deslocTexto}</div>
+            <div class="status-badge">${statusAxial}</div>
+        `;
+        atualizarRelatorioGeral();
+    }
+
+    // ========== PÉ DESNIVELADO com tolerância 0,05 mm ==========
+    function atualizarPe() {
+        let diant = parseFloat(document.getElementById('peDianteiroEnc').value) || 0;
+        let tras = parseFloat(document.getElementById('peTraseiroEnc').value) || 0;
+        
+        document.getElementById('peDiantVal').innerText = diant.toFixed(3);
+        document.getElementById('peTrasVal').innerText = tras.toFixed(3);
+        
+        // Verifica tolerância de 0,05 mm
+        const diantOK = Math.abs(diant) <= TOL_PE_DESNIVEL;
+        const trasOK = Math.abs(tras) <= TOL_PE_DESNIVEL;
+        
+        let status = "";
+        if (diantOK && trasOK) {
+            status = `✅ Pé desnivelado DENTRO da tolerância (≤ ${TOL_PE_DESNIVEL} mm)`;
+        } else {
+            status = `❌ Pé desnivelado FORA da tolerância (limite ${TOL_PE_DESNIVEL} mm) - `;
+            if (!diantOK) status += `Dianteiro ${diant.toFixed(3)} mm excede; `;
+            if (!trasOK) status += `Traseiro ${tras.toFixed(3)} mm excede.`;
+        }
+        document.getElementById('statusPeText').innerHTML = status;
+        atualizarRelatorioGeral();
+    }
+    
+    // ========== ECONOMIA ENERGÉTICA ==========
+    function calcularEconomia() {
+        const tensao = 380;
+        const fp = 0.85;
+        const iAntes = parseFloat(document.getElementById('correnteAntes').value) || 0;
+        const iDepois = parseFloat(document.getElementById('correnteDepois').value) || 0;
+        const custo = parseFloat(document.getElementById('custoEnergia').value) || 0;
+        const horasDia = 18;
+        const sqrt3 = 1.732;
+        const kWantes = (tensao * iAntes * fp * sqrt3) / 1000;
+        const kWdepois = (tensao * iDepois * fp * sqrt3) / 1000;
+        const difKW = kWantes - kWdepois;
+        const horasAno = horasDia * 50 * 7;
+        const economia = difKW * horasAno * custo;
+        document.getElementById('economiaValor').innerText = economia.toFixed(2);
+        atualizarRelatorioGeral();
+    }
+    
+    // ========== RELATÓRIO INTEGRADO ==========
+    function atualizarRelatorioGeral() {
+        const rpm = rpmInput.value;
+        const tolRad = document.getElementById('tolRadialSpan').innerText;
+        const tolAng = document.getElementById('tolAngularSpan').innerText;
+        const diam = diametroInput.value;
+        const mVal = mInput.value;
+        const nVal = nInput.value;
+        const radialInfo = document.querySelector('#radialResult .result-text:first-child')?.innerText || "---";
+        const axialInfo = document.querySelector('#axialResult .result-text:first-child')?.innerText || "---";
+        const peStatus = document.getElementById('statusPeText')?.innerText || "---";
+        const economia = document.getElementById('economiaValor').innerText;
+        
+        document.getElementById('relatorioDinamico').innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between;">
+                <div>🔄 ${rpm} rpm | 📏 d=${diam} mm | m=${mVal} mm | n=${nVal} mm</div>
+                <div>✅ Tolerâncias: Radial ${tolRad} mm | Angular ${tolAng} mm/100</div>
+                <div>📐 Radial: ${radialInfo}</div>
+                <div>🔄 Axial: ${axialInfo}</div>
+                <div>📌 ${peStatus}</div>
+                <div>💰 Economia: R$ ${economia}/ano</div>
+            </div>
+            <hr>
+            <div>🔧 Correções detalhadas nos cards. Tolerância pé desnivelado ≤ 0,05 mm conforme norma.</div>
+        `;
+    }
+    
+    // ========== RESETS ==========
+    function resetRadial() {
+        document.getElementById('radVsup').value = 0;
+        document.getElementById('radVinf').value = 0;
+        document.getElementById('radHdir').value = 0;
+        document.getElementById('radHesq').value = 0;
+        calcularRadial();
+    }
+    function resetAxial() {
+        document.getElementById('axVsup').value = 0;
+        document.getElementById('axVinf').value = 0;
+        document.getElementById('axHdir').value = 0;
+        document.getElementById('axHesq').value = 0;
+        calcularAxial();
+    }
+    
+    // ========== EVENTOS ==========
+    document.getElementById('calcRadialBtn').addEventListener('click', calcularRadial);
+    document.getElementById('resetRadialBtn').addEventListener('click', resetRadial);
+    document.getElementById('calcAxialBtn').addEventListener('click', calcularAxial);
+    document.getElementById('resetAxialBtn').addEventListener('click', resetAxial);
+    document.getElementById('atualizarPeBtn').addEventListener('click', atualizarPe);
+    document.getElementById('calcEconomiaBtn').addEventListener('click', calcularEconomia);
+    document.getElementById('atualizarGlobalBtn').addEventListener('click', () => {
+        atualizarToleranciasUI();
+        calcularRadial();
+        calcularAxial();
+        atualizarRelatorioGeral();
+    });
+    rpmInput.addEventListener('input', () => { atualizarToleranciasUI(); calcularRadial(); calcularAxial(); });
+    diametroInput.addEventListener('input', () => { calcularRadial(); calcularAxial(); });
+    mInput.addEventListener('input', () => { calcularRadial(); calcularAxial(); });
+    nInput.addEventListener('input', () => { calcularRadial(); calcularAxial(); });
+    
+    // ========== INICIALIZAÇÃO ==========
+    window.addEventListener('load', () => {
+        atualizarToleranciasUI();
+        calcularRadial();
+        calcularAxial();
+        atualizarPe();
+        calcularEconomia();
+    });
+</script>
+</body>
+</html>
